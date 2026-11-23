@@ -58,7 +58,7 @@ fabric_ai_portal/
 
 ## Run it
 
-The tested setup uses two terminals: one for the simulated PLC and one for SCADA.
+The setup uses two terminals: one for the simulated PLC and one for SCADA.
 
 ```powershell
 # 1) Open the project folder
@@ -87,6 +87,7 @@ python -m plc.opcua_server
 python run_scada.py
 ```
 
+**Better way to do it simply**
 **OR in One terminal**
 
 ```powershell
