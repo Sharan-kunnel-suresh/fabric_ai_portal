@@ -1,4 +1,4 @@
-"""DATA PREPARATION (max 35 p)
+"""DATA PREPARATION 
 Image resizer, standardization/normalizer, index splitter, data augmentation,
 image transforms, imbalanced classes handling, training/validation/test sets, tensor transforms.
 """
@@ -12,11 +12,9 @@ from PIL import Image
 from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import transforms as T
-
 import config
-
+#>>imports till herer
 EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
-
 
 def seed_everything(seed=config.SEED):
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
@@ -33,7 +31,7 @@ def list_images(data_dir=config.DATA_DIR):
     return paths, np.array(labels)
 
 
-# ---- Index splitter (stratified: keeps the class ratio in every split) ----
+# Index splitter (: keeps the class ratio in every split) 
 def index_splitter(labels, val_frac=config.VAL_FRAC, test_frac=config.TEST_FRAC, seed=config.SEED):
     idx = np.arange(len(labels))
     train_idx, rest = train_test_split(idx, test_size=val_frac + test_frac, stratify=labels, random_state=seed)
@@ -42,7 +40,7 @@ def index_splitter(labels, val_frac=config.VAL_FRAC, test_frac=config.TEST_FRAC,
     return train_idx, val_idx, test_idx
 
 
-# ---- Image resizer + tensor transform (used to compute the statistics) ----
+#  Image resizer + tensor transform 
 def basic_tf(size=config.IMG_SIZE):
     return T.Compose([T.Resize((size, size)), T.ToTensor()])
 

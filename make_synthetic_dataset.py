@@ -1,5 +1,5 @@
-"""Generate a synthetic fabric dataset (good / defect) so the whole pipeline can be tested
-without downloading anything.  For the real project use the Kaggle WFDD / TILDA data
+"""this Generate a synthetic fabric dataset (good / defect) so the whole pipeline can be tested
+without downloading anything.  For the real study project use the Kaggle WFDD / TILDA data
 (see prepare_dataset.py).
 
     python make_synthetic_dataset.py --n 1500 --defect-frac 0.3
@@ -10,7 +10,6 @@ from PIL import Image, ImageDraw, ImageFilter
 import config
 
 TINTS = [(0.95, 0.85, 0.75), (0.8, 0.9, 1.0), (0.85, 1.0, 0.85), (1.0, 0.9, 0.9), (0.9, 0.9, 0.9)]
-
 
 def make_fabric(size, rng):
     y, x = np.mgrid[0:size, 0:size].astype(np.float32)

@@ -1,5 +1,5 @@
-"""MODEL CONFIGURATION (max 40 p)
-Featurizer block (stem + residual blocks with batch normalization) and classification block
+"""MODEL CONFIGURATION------------------------------------------------------------------------------------------------------------------------------------------------------------------
+featurizer block (stem + residual blocks with batch normalization) and classification block
 (dropout + fully connected layers).  Loss, optimizer, LR scheduler are configured in train.py.
 """
 import torch

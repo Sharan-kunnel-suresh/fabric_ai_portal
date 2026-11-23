@@ -77,19 +77,12 @@ def collect_images():
 
 
 def split_groups(records):
-    """Assign complete original groups to train, validation or test."""
-
     grouped = defaultdict(list)
-
     for record in records:
         grouped[record["group"]].append(record)
-
     group_ids = sorted(grouped)
-
     rng = random.Random(SEED)
     rng.shuffle(group_ids)
-
-    # All groups contain 64 images in the inspected dataset.
     total_groups = len(group_ids)
 
     n_train = round(total_groups * TRAIN_FRAC)
@@ -114,8 +107,7 @@ def split_groups(records):
 
 
 def prepare_output():
-    """Create fresh output directories without touching the demo."""
-
+    #Create fresh output directories without touching the demo.
     if OUTPUT_DIR.exists():
         shutil.rmtree(OUTPUT_DIR)
 
@@ -184,7 +176,7 @@ def main():
         writer.writeheader()
         writer.writerows(manifest_rows)
 
-    print("\nTILDA DATASET PREPARATION COMPLETE")
+    print("\ntilda dataset preparation complete")
     print("=" * 50)
 
     print("Total images:", len(records))
