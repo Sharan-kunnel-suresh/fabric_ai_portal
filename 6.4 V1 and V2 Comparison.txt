@@ -1,0 +1,17 @@
+V1 and V2 Comparison
+V2 added RandomAffine translation augmentation. The V2 checkpoint and outputs are retained under outputs/tilda_v2. V1 was selected for SCADA integration because it achieved higher recall and ROC-AUC.
+Metric	V1	V2
+Test accuracy	88.49%	88.75%
+Precision	44.44%	43.87%
+Recall	 	87.05%	68.04%
+F1-score	58.85%	53.35%
+ROC-AUC		0.9472	0.8895
+
+9. Discussion
+The V1 ROC-AUC of 0.9472 indicates that the model scores separate good and defective images well across thresholds. At the selected operating point, recall was 87.05%, meaning that most defective test images were detected. Precision was 44.44%, meaning fewer than half of the images flagged as defective were actual defects.
+This trade-off matters in industrial inspection. A threshold designed to minimise missed defects can generate more false alarms, increasing manual review and potentially rejecting acceptable material. The appropriate operating point depends on the relative costs of missed defects and false rejection. A real deployment would require a cost analysis and validation on images from the intended production environment.
+The V1/V2 comparison shows why accuracy alone is insufficient. V2 had slightly higher accuracy but lower recall and ROC-AUC. V1 was selected because its defect sensitivity and ranking performance were stronger.
+9.1 Statistics Consistency Check
+A demonstration display was observed with 49 inspected items, 45 good items and 5 rejected items, alongside a defect rate of 9.8%. These values are inconsistent: 45 + 5 = 50, and 5/49 is approximately 10.2%. The counter-update logic should be investigated before the statistics screen is used as formal quantitative evidence. The offline model metrics above are separate from the demonstration counters.
+
+ 
