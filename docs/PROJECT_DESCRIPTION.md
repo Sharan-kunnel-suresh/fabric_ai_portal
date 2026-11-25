@@ -1,6 +1,6 @@
 # Fabric AI Portal - project description (20 p)
 
-**Title:** AI-based visual quality inspection of fabric on a conveyor line, with a SCADA and an OPC UA PLC.
+**Title:** AI based quality inspection tool in a industrial fabric factory . on a conveyor line , with a SCADA and an OPC UA 
 
 ## a. Input signals
 | Signal | Source | Type |

@@ -44,32 +44,24 @@ TEST_FRAC = 0.15
 
 def collect_images():
     """Collect image paths and their original categories."""
-
     records = []
-
     for category, binary_label in CATEGORIES.items():
         folder = SOURCE_DIR / category
-
         if not folder.exists():
             raise FileNotFoundError(f"Missing category folder: {folder}")
-
         for path in sorted(folder.rglob("*")):
             if path.is_file() and path.suffix.lower() in EXTENSIONS:
-
                 if "_patch" not in path.stem:
                     raise ValueError(
                         f"Unexpected filename format: {path.name}"
                     )
-
                 group_id = path.stem.split("_patch")[0]
-
                 records.append({
                     "source": path,
                     "category": category,
                     "label": binary_label,
                     "group": group_id,
                 })
-
     if not records:
         raise RuntimeError("No TILDA images were found.")
 
@@ -84,22 +76,16 @@ def split_groups(records):
     rng = random.Random(SEED)
     rng.shuffle(group_ids)
     total_groups = len(group_ids)
-
     n_train = round(total_groups * TRAIN_FRAC)
     n_val = round(total_groups * VAL_FRAC)
-
     train_groups = set(group_ids[:n_train])
     val_groups = set(group_ids[n_train:n_train + n_val])
     test_groups = set(group_ids[n_train + n_val:])
-
     assignments = {}
-
     for group in train_groups:
         assignments[group] = "train"
-
     for group in val_groups:
         assignments[group] = "val"
-
     for group in test_groups:
         assignments[group] = "test"
 
@@ -110,13 +96,11 @@ def prepare_output():
     #Create fresh output directories without touching the demo.
     if OUTPUT_DIR.exists():
         shutil.rmtree(OUTPUT_DIR)
-
     for split in ["train", "val", "test"]:
         for label in ["good", "defect"]:
             (OUTPUT_DIR / split / label).mkdir(
                 parents=True, exist_ok=True
             )
-
 
 def main():
     records = collect_images()
@@ -185,7 +169,6 @@ def main():
     print("\nOriginal category counts:")
     for category, count in category_counts.items():
         print(f"{category:15s}: {count}")
-
     print("\nBinary class counts by split:")
     for split, class_counts in counts.items():
         total = sum(class_counts.values())
@@ -202,11 +185,9 @@ def main():
         }
         for split in ["train", "val", "test"]
     }
-
     assert group_sets["train"].isdisjoint(group_sets["val"])
     assert group_sets["train"].isdisjoint(group_sets["test"])
     assert group_sets["val"].isdisjoint(group_sets["test"])
-
     assert sum(sum(c.values()) for c in counts.values()) == len(records)
 
     print("\nGroup leakage check: PASSED")

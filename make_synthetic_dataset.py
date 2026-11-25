@@ -1,6 +1,4 @@
-"""this Generate a synthetic fabric dataset (good / defect) so the whole pipeline can be tested
-without downloading anything.  For the real study project use the Kaggle WFDD / TILDA data
-(see prepare_dataset.py).
+"""this Generate a synthetic datset which is used for intial setup and testing   For the real study project use the Kaggle WFDD / TILDA data
 
     python make_synthetic_dataset.py --n 1500 --defect-frac 0.3
 """
