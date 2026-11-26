@@ -5,7 +5,6 @@ image transforms, imbalanced classes handling, training/validation/test sets, te
 import json
 import random
 from pathlib import Path
-
 import numpy as np
 import torch
 from PIL import Image
@@ -19,7 +18,6 @@ EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 def seed_everything(seed=config.SEED):
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
 
-
 def list_images(data_dir=config.DATA_DIR):
     paths, labels = [], []
     for idx, cls in enumerate(config.CLASSES):
@@ -30,7 +28,6 @@ def list_images(data_dir=config.DATA_DIR):
         raise FileNotFoundError(f"No images in {data_dir}. Run prepare_dataset.py or make_synthetic_dataset.py")
     return paths, np.array(labels)
 
-
 # Index splitter (: keeps the class ratio in every split) 
 def index_splitter(labels, val_frac=config.VAL_FRAC, test_frac=config.TEST_FRAC, seed=config.SEED):
     idx = np.arange(len(labels))
@@ -39,11 +36,9 @@ def index_splitter(labels, val_frac=config.VAL_FRAC, test_frac=config.TEST_FRAC,
                                          stratify=labels[rest], random_state=seed)
     return train_idx, val_idx, test_idx
 
-
 #  Image resizer + tensor transform 
 def basic_tf(size=config.IMG_SIZE):
     return T.Compose([T.Resize((size, size)), T.ToTensor()])
-
 
 # ---- Standardization: per-channel mean/std measured on the TRAINING set only ----
 def compute_mean_std(paths, size=config.IMG_SIZE):
@@ -67,10 +62,8 @@ def train_tf(mean, std, size=config.IMG_SIZE):
         T.ToTensor(), T.Normalize(mean, std),                 # tensor transforms + normalizer
     ])
 
-
 def eval_tf(mean, std, size=config.IMG_SIZE):
     return T.Compose([T.Resize((size, size)), T.ToTensor(), T.Normalize(mean, std)])
-
 
 class FabricDataset(Dataset):
     def __init__(self, paths, labels, transform):
@@ -83,12 +76,10 @@ class FabricDataset(Dataset):
         img = Image.open(self.paths[i]).convert("RGB")
         return self.transform(img), int(self.labels[i])
 
-
 def load_splits():
     """Read outputs/splits.json and return absolute paths."""
     d = json.loads((config.OUT_DIR / "splits.json").read_text())
     return {k: [str(config.ROOT / p) for p in v] for k, v in d.items()}
-
 
 def build_dataloaders(batch_size=config.BATCH_SIZE, imbalance="sampler", num_workers=0):
     """imbalance: 'sampler' (WeightedRandomSampler), 'weights' (class-weighted loss) or 'none'."""

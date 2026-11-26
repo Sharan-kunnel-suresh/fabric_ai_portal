@@ -14,15 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from sklearn.metrics import (
-    accuracy_score,
-    confusion_matrix,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
-    roc_curve,
-    classification_report,
+from sklearn.metrics import (accuracy_score,confusion_matrix,precision_score,recall_score,f1_score,roc_auc_score,roc_curve,classification_report,
 )
 
 import config
@@ -70,8 +62,6 @@ def collect_predictions(model, loader, device):
 
 
 def calculate_metrics(y_true, probabilities, threshold):
-    """Calculate binary classification metrics."""
-
     predictions = (probabilities >= threshold).astype(int)
 
     tn, fp, fn, tp = confusion_matrix(
