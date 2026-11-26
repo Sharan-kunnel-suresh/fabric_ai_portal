@@ -180,7 +180,7 @@ Do not rerun preparation unless you intend to rebuild the dataset split.
 
 The TILDA data pipeline includes:
 
-- Image resizing to 128 × 128.
+- Image resizing to 128 × 128 and the .
 - Training-set normalization.
 - Training data augmentation.
 - WeightedRandomSampler for class imbalance.
@@ -202,7 +202,7 @@ python -m ai.evaluate_tilda_v2
 python -m ai.inference "data/tilda_binary/test/good/example.png"
 ```
 
-The integrated SCADA application uses the existing V1 checkpoint:
+The integrated SCADA application u ses the existing V1 checkpoint:
 
 ```text
 outputs/tilda/best.pt
