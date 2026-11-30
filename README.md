@@ -115,8 +115,7 @@ Required files for the existing TILDA V1 demonstration:
 ```text
 outputs/tilda/best.pt
 outputs/tilda_data_stats.json
-data/tilda_binary/test/good/
-data/tilda_binary/test/defect/
+data/demo
 ```
 
 These files must be present before launching SCADA.
@@ -133,48 +132,17 @@ Original categories:
 - oil spot
 - thread error
 
-For the current model, the four defect categories are combined into one `defect` class. The model performs binary classification: `good` or `defect`.
-
-| Original category |     Images |
-| ----------------- | ---------: |
-| Good              |     23,170 |
-| Hole              |        337 |
-| Objects           |        837 |
-| Oil spot          |        636 |
-| Thread error      |        620 |
-| **Total**         | **25,600** |
-
 ### Dataset preparation
 
-Original TILDA folders are placed under:
-
-```text
-data/raw/tilda/
-├── good/
-├── hole/
-├── objects/
-├── oil spot/
-└── thread error/
-```
+````
 
 Prepare the dataset:
 
 ```powershell
 python prepare_tilda.py
-```
+````
 
 The script creates `data/tilda_binary/` and `data/tilda_manifest.csv`.
-
-Patches belonging to the same source image are assigned to the same split to reduce data leakage.
-
-| Split      |      Total |       Good |    Defect |
-| ---------- | ---------: | ---------: | --------: |
-| Train      |     17,920 |     16,214 |     1,706 |
-| Validation |      3,840 |      3,479 |       361 |
-| Test       |      3,840 |      3,477 |       363 |
-| **Total**  | **25,600** | **23,170** | **2,430** |
-
-Do not rerun preparation unless you intend to rebuild the dataset split.
 
 ## AI training and evaluation
 
