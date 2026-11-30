@@ -1,11 +1,8 @@
-
 import csv
 import json
 from pathlib import Path
 from collections import defaultdict
-
 import torch
-
 from ai.model import build_model
 from ai.tilda_data_prep import build_tilda_dataloaders
 
@@ -18,24 +15,19 @@ MANIFEST_PATH = ROOT / "data" / "tilda_manifest.csv"
 
 def load_test_manifest():
     records = {}
-
     with open(MANIFEST_PATH, "r", newline="", encoding="utf-8") as file:
         for row in csv.DictReader(file):
             if row["split"] == "test":
                 records[row["filename"]] = row
-
     return records
 
 
 def main():
     loaders, _ = build_tilda_dataloaders(imbalance="sampler")
     test_loader = loaders["test"]
-
     with open(OUTPUT_DIR / "metrics.json", encoding="utf-8") as file:
         metrics = json.load(file)
-
     threshold = metrics["test_metrics"]["threshold"]
-
     checkpoint = torch.load(
         OUTPUT_DIR / "best.pt",
         map_location=DEVICE,
