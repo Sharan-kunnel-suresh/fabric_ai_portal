@@ -44,14 +44,14 @@ class PLCWorker(QThread):
     # ---------- helpers ----------
     
     def _load_samples(self):
-        """Load actual TILDA test images for simulated camera inspection."""
+        """Load actual TILDA demo images for simulated camera inspection."""
 
-        test_dir = config.ROOT / "data" / "tilda_binary" / "test"
+        demo_dir = config.ROOT / "data" / "demo"
 
         samples = []
 
         for category in ("good", "defect"):
-            folder = test_dir / category
+            folder = demo_dir / category
 
             if folder.exists():
                 samples.extend(
@@ -98,7 +98,7 @@ class PLCWorker(QThread):
             from ai.inference import Classifier
             self.classifier = Classifier(device="cpu")
             if not self._samples:
-                raise RuntimeError("No TILDA test images found.")
+                raise RuntimeError("No demo images found in data/demo.")
             print("SCADA AI: TILDA V1 loaded")
             print("Available inspection images:", len(self._samples))
         except Exception as e:                                # model missing -> GUI still works
